@@ -1,10 +1,22 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import { ThemeProvider } from './components/ThemeProvider'
+import { config } from './lib/wallet'
+import { WagmiProvider } from 'wagmi'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+
+const queryClient = new QueryClient()
 
 export const metadata: Metadata = {
-  title: 'Base Mini App',
-  description: 'Built with Zara',
+  title: 'FairDraw Protocol',
+  description: 'Trustless draws with on-chain insurance for complete peace of mind.',
+  keywords: ['blockchain', 'lottery', 'fair draw', 'decentralized', 'insurance', 'Base'],
+  authors: [{ name: 'FairDraw Protocol' }],
+  openGraph: {
+    title: 'FairDraw Protocol',
+    description: 'Trustless draws with on-chain insurance for complete peace of mind.',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({
@@ -15,9 +27,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <ThemeProvider defaultTheme="default">
-          {children}
-        </ThemeProvider>
+        <WagmiProvider config={config}>
+          <QueryClientProvider client={queryClient}>
+            <ThemeProvider defaultTheme="base">
+              {children}
+            </ThemeProvider>
+          </QueryClientProvider>
+        </WagmiProvider>
       </body>
     </html>
   )
