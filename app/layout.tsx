@@ -3,8 +3,8 @@ import './globals.css'
 import { ThemeProvider } from './components/ThemeProvider'
 
 export const metadata: Metadata = {
-  title: 'Base Mini App',
-  description: 'Built with Zara',
+  title: 'FairDraw Protocol',
+  description: 'Trustless draws with on-chain insurance for complete peace of mind.',
 }
 
 export default function RootLayout({
